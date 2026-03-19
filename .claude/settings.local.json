@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.artive.co.kr)",
+      "Bash(psql:*)",
+      "Bash(cp:*)",
+      "Bash(./gradlew build:*)",
+      "Bash(npm install:*)",
+      "Bash(curl:*)",
+      "Bash(lsof:*)",
+      "Bash(npx tsc:*)",
+      "WebSearch",
+      "WebFetch(domain:namu.wiki)",
+      "WebFetch(domain:www.jobkorea.co.kr)",
+      "Bash(pkill:*)",
+      "Bash(./gradlew compileJava:*)",
+      "Bash(npx vite:*)",
+      "Bash(# Admin 로그인 테스트\necho \"=== Admin Login ===\" && curl -s -X POST http://localhost:8080/api/admin/login -H 'Content-Type: application/json' -d '{\"username\":\"admin\",\"password\":\"admin1234\"}' | python3 -m json.tool 2>&1\n\n# 대시보드 테스트\necho \"=== Dashboard ===\" && TOKEN=$\\(curl -s -X POST http://localhost:8080/api/admin/login -H 'Content-Type: application/json' -d '{\"username\":\"admin\",\"password\":\"admin1234\"}' | python3 -c \"import sys,json; print\\(json.load\\(sys.stdin\\)['token']\\)\"\\) && curl -s http://localhost:8080/api/admin/dashboard -H \"Authorization: Bearer $TOKEN\" | python3 -m json.tool 2>&1)"
+    ]
+  }
+}
